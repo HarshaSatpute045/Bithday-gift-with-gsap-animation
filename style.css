@@ -1,0 +1,927 @@
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+overflow:hidden;
+color:white;
+background:linear-gradient(#000428,#004e92);
+}
+
+#fireworks{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+pointer-events:none;
+}
+
+.container{
+position:relative;
+z-index:2;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:20px;
+text-align:center;
+}
+
+/* cake */
+
+.cake3d{
+font-size:70px;
+cursor:pointer;
+transition:transform 1s;
+}
+
+.cake3d:hover{
+transform:rotateY(360deg) scale(1.2);
+}
+
+/* slider */
+
+.reel{
+margin-top:20px;
+display:none;
+}
+
+.reel img{
+width:220px;
+height:300px;
+object-fit:cover;
+border-radius:15px;
+}
+
+/* letter */
+
+.letter{
+
+position:fixed;
+
+top:20%;   /* pehle 50% tha */
+
+right:-350px;
+
+transform:translateY(-50%);
+
+background:white;
+color:black;
+
+padding:30px;
+border-radius:20px;
+
+width:300px;
+
+transition:0.5s;
+
+}
+
+/* jab letter open ho */
+
+.letter.show{
+
+right:20px;   /* screen ke right side par aa jayega */
+
+}
+
+/* food */
+
+.food-section{
+display:none;
+margin-top:20px;
+}
+
+.food-list{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.food-card{
+background:#ff2e63;
+color:white;
+padding:10px 15px;
+border-radius:15px;
+font-weight:bold;
+animation:pop 1s ease;
+}
+
+@keyframes pop{
+0%{transform:scale(0)}
+100%{transform:scale(1)}
+}
+
+
+.food-card{
+background:linear-gradient(45deg,#ff2e63,#ff7b54);
+color:white;
+padding:10px 15px;
+border-radius:20px;
+font-weight:bold;
+box-shadow:0 4px 10px rgba(0,0,0,0.3);
+transition:0.3s;
+}
+
+.food-card:hover{
+transform:scale(1.1);
+}
+
+
+.age{
+
+display:none;
+font-size:40px;
+font-weight:bold;
+margin-top:10px;
+color:#ffd700;
+
+animation:popAge 1s ease;
+
+}
+
+@keyframes popAge{
+
+0%{transform:scale(0)}
+
+100%{transform:scale(1)}
+
+}
+
+
+.candles{
+font-size:20px;
+margin-top:-20px;
+animation:flicker 1s infinite alternate;
+}
+
+@keyframes flicker{
+
+0%{opacity:0.7}
+100%{opacity:1}
+
+}
+
+.age{
+
+display:none;
+font-size:40px;
+font-weight:bold;
+margin-top:10px;
+color:#ffd700;
+position:relative;
+
+}
+
+/* mini fireworks */
+
+.spark{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+background:yellow;
+animation:spark 1s linear forwards;
+}
+
+@keyframes spark{
+
+0%{
+transform:scale(1);
+opacity:1;
+}
+
+100%{
+transform:scale(6);
+opacity:0;
+}
+
+}
+
+
+
+/* ---------- Responsive Design ---------- */
+
+@media (max-width:900px){
+
+.container{
+width:90%;
+padding:20px;
+}
+
+.reel img{
+width:180px;
+height:240px;
+}
+
+.cake3d{
+font-size:60px;
+}
+
+.food-list{
+gap:8px;
+}
+
+.food-card{
+padding:8px 12px;
+font-size:14px;
+}
+
+}
+
+/* Mobile */
+
+@media (max-width:600px){
+
+body{
+padding:10px;
+align-items:flex-start;
+}
+
+.container{
+width:100%;
+margin-top:40px;
+padding:20px;
+}
+
+h1{
+font-size:24px;
+}
+
+button{
+padding:8px 14px;
+font-size:14px;
+}
+
+.cake3d{
+font-size:55px;
+}
+
+.reel img{
+width:150px;
+height:200px;
+}
+
+.age{
+font-size:32px;
+}
+
+/* food section mobile grid */
+
+.food-list{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.food-card{
+font-size:13px;
+padding:8px;
+}
+
+/* letter mobile */
+
+.letter{
+
+width:90%;
+right:-100%;
+top:40%;
+
+}
+
+.letter.show{
+
+right:5%;
+
+}
+
+}
+
+/* very small devices */
+
+@media (max-width:400px){
+
+h1{
+font-size:20px;
+}
+
+.cake3d{
+font-size:45px;
+}
+
+.reel img{
+width:130px;
+height:170px;
+}
+
+.food-card{
+font-size:12px;
+}
+
+}
+
+
+
+/* curtain */
+
+#curtain{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:9999;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* curtain sides */
+
+.curtain{
+
+position:absolute;
+top:0;
+width:50%;
+height:100%;
+
+background:linear-gradient(90deg,#b45151,#d69090);
+
+transition:1.5s;
+
+}
+
+.curtain.left{
+left:0;
+}
+
+.curtain.right{
+right:0;
+}
+
+/* button */
+
+#enterBtn{
+
+position:relative;
+z-index:10000;
+
+padding:15px 30px;
+
+font-size:20px;
+
+border:none;
+
+border-radius:10px;
+
+background:#ffd700;
+
+cursor:pointer;
+
+animation:pulse 1s infinite;
+
+}
+
+@keyframes pulse{
+
+0%{transform:scale(1)}
+100%{transform:scale(1.1)}
+
+}
+
+/* open curtain */
+
+.open .left{
+transform:translateX(-100%);
+}
+
+.open .right{
+transform:translateX(100%);
+}
+
+
+/* intro screen */
+
+#intro{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:black;
+z-index:9999;
+overflow:hidden;
+}
+
+/* spotlight */
+
+.spotlight{
+position:absolute;
+top:50%;
+left:50%;
+width:300px;
+height:300px;
+transform:translate(-50%,-50%);
+background:radial-gradient(circle,rgba(255,255,255,0.4),transparent);
+animation:spotMove 4s infinite alternate;
+}
+
+@keyframes spotMove{
+
+0%{
+transform:translate(-40%,-50%);
+}
+
+100%{
+transform:translate(-60%,-50%);
+}
+
+}
+
+/* curtain */
+
+#curtain{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.curtain{
+
+position:absolute;
+top:0;
+width:50%;
+height:100%;
+background:linear-gradient(#8b0000,#b22222);
+transition:1.5s;
+}
+
+.curtain.left{
+left:0;
+}
+
+.curtain.right{
+right:0;
+}
+
+/* open animation */
+
+.open .left{
+transform:translateX(-100%);
+}
+
+.open .right{
+transform:translateX(100%);
+}
+
+/* button */
+
+#enterBtn{
+
+padding:15px 30px;
+font-size:22px;
+border:none;
+border-radius:10px;
+background:#ffd700;
+cursor:pointer;
+
+animation:glow 1s infinite alternate;
+
+}
+
+@keyframes glow{
+
+0%{
+box-shadow:0 0 10px gold;
+}
+
+100%{
+box-shadow:0 0 30px gold;
+}
+
+}
+
+
+#startBtn{
+
+display:none;
+margin-top:20px;
+
+padding:12px 25px;
+
+font-size:18px;
+
+border:none;
+
+border-radius:10px;
+
+background:#ffd700;
+
+cursor:pointer;
+
+}
+
+
+
+
+.hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:1;
+}
+
+.hearts span{
+position:absolute;
+font-size:20px;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-10vh) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+
+.balloons{
+position:fixed;
+bottom:-100px;
+left:0;
+width:100%;
+pointer-events:none;
+z-index:1;
+}
+
+.balloon{
+position:absolute;
+font-size:40px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+.cake-container{
+text-align:center;
+margin-top:30px;
+}
+
+.cake{
+font-size:100px;
+transition:transform 1s;
+}
+
+.cut{
+transform:scale(0.8) rotate(10deg);
+}
+
+
+.gallery{
+display:flex;
+gap:20px;
+justify-content:center;
+margin-top:40px;
+perspective:1000px;
+}
+
+.gallery img{
+width:150px;
+border-radius:10px;
+transition:transform 0.5s;
+}
+
+.gallery img:hover{
+transform:rotateY(25deg) scale(1.2);
+}
+
+
+.gift-box{
+text-align:center;
+margin-top:40px;
+cursor:pointer;
+}
+
+.gift{
+font-size:80px;
+transition:transform 0.5s;
+}
+
+.open{
+transform:scale(1.3) rotate(20deg);
+}
+
+.message{
+font-size:20px;
+}
+
+
+@media (max-width:768px){
+
+.container{
+padding:20px;
+}
+
+h1{
+font-size:24px;
+}
+
+.gallery{
+flex-direction:column;
+align-items:center;
+}
+
+.gallery img{
+width:80%;
+}
+
+.food-list{
+flex-direction:column;
+align-items:center;
+}
+
+.cake3d{
+font-size:60px;
+}
+
+}
+
+#galaxy{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+background:black;
+}
+
+
+.flipbook{
+
+width:250px;
+height:200px;
+margin:40px auto;
+perspective:1000px;
+cursor:pointer;
+
+}
+
+.page{
+
+width:100%;
+height:100%;
+position:absolute;
+backface-visibility:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+border-radius:10px;
+padding:20px;
+transition:transform 1s;
+
+}
+
+.front{
+top:-10%;
+background:#ff9aa2;
+
+}
+
+.back{
+
+background:#ffd1dc;
+transform:rotateY(180deg);
+
+}
+
+.flipbook:hover .front{
+
+transform:rotateY(180deg);
+
+}
+
+.flipbook:hover .back{
+
+transform:rotateY(360deg);
+
+}
+
+.birthday-text{
+
+font-size:60px;
+text-align:center;
+color:#fff;
+opacity:0;
+transform:scale(0.5);
+transition:all 2s ease;
+text-shadow:0 0 20px #ff4081;
+
+}
+
+.show-text{
+
+opacity:1;
+transform:scale(1);
+
+}
+
+
+.candles{
+
+display:flex;
+justify-content:center;
+gap:10px;
+margin-top:10px;
+
+}
+
+.flame{
+
+font-size:20px;
+transition:opacity 1s;
+
+}
+
+.off{
+
+opacity:0;
+
+}
+
+
+#confetti{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:2;
+}
+
+
+.reel{
+
+margin-top:30px;
+
+}
+
+.reel img{
+
+width:250px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(255,255,255,0.3);
+
+}
+
+.birthday-text{
+  font-size:60px;
+  text-align:center;
+  color:#fff;
+  opacity:0;
+  transform:scale(0.5);
+  text-shadow:0 0 20px #ff4081;
+  position: relative;
+  z-index: 10;
+}
+
+/* Base font & container tweaks already done in tumhara CSS */
+
+/* Birthday text responsive */
+.birthday-text{
+  font-size:60px;  /* default desktop */
+  text-align:center;
+  color:#fff;
+  opacity:0;
+  transform:scale(0.5);
+  text-shadow:0 0 20px #ff4081;
+  position: relative;
+  z-index: 10;
+  margin: 20px 0;
+}
+
+/* Gallery responsive */
+.gallery{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  margin-top:40px;
+  perspective:1000px;
+  flex-wrap:wrap;
+}
+
+.gallery img{
+  width:150px;
+  border-radius:10px;
+  transition:transform 0.5s;
+}
+
+/* Cake3D responsive */
+.cake3d{
+  font-size:70px;
+  cursor:pointer;
+  transition:transform 1s;
+}
+
+/* Balloons & hearts responsive already ok */
+
+/* --- Media Queries --- */
+
+/* Tablet */
+@media (max-width:900px){
+  .birthday-text{
+    font-size:50px;
+  }
+
+  .gallery img{
+    width:120px;
+  }
+
+  .cake3d{
+    font-size:60px;
+  }
+}
+
+/* Mobile */
+@media (max-width:600px){
+  .birthday-text{
+    font-size:36px;
+  }
+
+  .cake3d{
+    font-size:50px;
+  }
+
+  .gallery img{
+    width:100px;
+  }
+
+  .container{
+    width:90%;
+    padding:20px;
+  }
+
+  #startBtn{
+    font-size:16px;
+    padding:10px 20px;
+  }
+
+  .food-card{
+    font-size:14px;
+    padding:8px 12px;
+  }
+}
+
+/* Very small devices */
+@media (max-width:400px){
+  .birthday-text{
+    font-size:28px;
+  }
+
+  .cake3d{
+    font-size:40px;
+  }
+
+  .gallery img{
+    width:80px;
+  }
+
+  #startBtn{
+    font-size:14px;
+    padding:8px 16px;
+  }
+}
+
